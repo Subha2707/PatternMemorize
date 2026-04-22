@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pattern Nexus — Memory Grid</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Ambient background particles -->
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Floating particles container -->
+  <div id="particles"></div>
+
+  <div class="wrapper">
+
+    <!-- HEADER -->
+    <header class="header glass-panel">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">PATTERN <em>NEXUS</em></span>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-chip">
+          <span class="stat-label">LEVEL</span>
+          <span class="stat-value" id="levelDisplay">01</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-label">SCORE</span>
+          <span class="stat-value" id="scoreDisplay">0000</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-label">STREAK</span>
+          <span class="stat-value" id="streakDisplay">×0</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-label">LIVES</span>
+          <span class="stat-value" id="livesDisplay">♦♦♦</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN GAME AREA -->
+    <main class="game-area">
+
+      <!-- Level progress bar -->
+      <div class="progress-container glass-panel">
+        <div class="progress-label">
+          <span>LEVEL PROGRESS</span>
+          <span id="progressText">0 / 50</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+          <div class="progress-glow" id="progressGlow"></div>
+        </div>
+      </div>
+
+      <!-- Status message -->
+      <div class="status-box glass-panel" id="statusBox">
+        <div class="status-icon" id="statusIcon">◈</div>
+        <div class="status-text" id="statusText">INITIALIZING NEURAL PATTERN...</div>
+        <div class="status-sub" id="statusSub">Prepare your memory circuits</div>
+      </div>
+
+      <!-- Timer ring -->
+      <div class="timer-wrap" id="timerWrap">
+        <svg class="timer-svg" viewBox="0 0 100 100">
+          <circle class="timer-track" cx="50" cy="50" r="42"/>
+          <circle class="timer-ring" id="timerRing" cx="50" cy="50" r="42"/>
+        </svg>
+        <div class="timer-num" id="timerNum">—</div>
+      </div>
+
+      <!-- GRID -->
+      <div class="grid-wrapper">
+        <div class="grid-scanline"></div>
+        <div class="grid-container" id="grid"></div>
+        <div class="grid-corners">
+          <span class="corner tl"></span>
+          <span class="corner tr"></span>
+          <span class="corner bl"></span>
+          <span class="corner br"></span>
+        </div>
+      </div>
+
+      <!-- Control buttons -->
+      <div class="controls">
+        <button class="btn btn-primary" id="startBtn">
+          <span class="btn-glow"></span>
+          <span class="btn-icon">▶</span>
+          <span>START GAME</span>
+        </button>
+        <button class="btn btn-secondary" id="replayBtn" style="display:none">
+          <span class="btn-glow"></span>
+          <span class="btn-icon">↺</span>
+          <span>REPLAY PATTERN</span>
+        </button>
+      </div>
+
+    </main>
+
+    <!-- OVERLAY SCREENS -->
+    <div class="overlay" id="overlay" style="display:none">
+      <div class="overlay-panel glass-panel">
+        <div class="overlay-icon" id="overlayIcon">★</div>
+        <h2 class="overlay-title" id="overlayTitle">LEVEL COMPLETE</h2>
+        <p class="overlay-msg" id="overlayMsg">Neural sync achieved.</p>
+        <div class="overlay-stats">
+          <div class="ov-stat">
+            <span class="ov-label">SCORE</span>
+            <span class="ov-val" id="ovScore">0</span>
+          </div>
+          <div class="ov-stat">
+            <span class="ov-label">ACCURACY</span>
+            <span class="ov-val" id="ovAccuracy">0%</span>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="overlayBtn">
+          <span class="btn-glow"></span>
+          <span>CONTINUE</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Floating score pops container -->
+  <div id="popContainer"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>
